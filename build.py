@@ -264,10 +264,8 @@ ASIDE = f"""<aside class="aside"><h2 style="font-size:1.5rem">Just walk in</h2><
 <p>All medical aids. No co-payments. Same fees every day.</p><div class="btns">{CALL}<a href="{MAPS}">Get directions</a></div></aside>"""
 
 # ---- Home ----
-days = [("Monday to Friday", "1 2 3 4 5", 100), ("Saturday", "6", 70.6), ("Sunday", "0", 47), ("Public holidays", "h", 47)]
-closes = {100: "17:30", 70.6: "15:00", 47: "13:00"}
-week = "".join(f'<div data-day="{k}"><dt>{d}</dt><dd><span class="bar" style="--w:{w}%;--i:{i}">9:00 to {closes[w]}</span></dd></div>'
-               for i, (d, k, w) in enumerate(days))
+# data-day holds JS weekday numbers (h = public holiday) so site.js can highlight today
+week = "".join(f'<div data-day="{k}"><dt>{d}</dt><dd>{h}</dd></div>' for (d, h), k in zip(HOURS, ("1 2 3 4 5", "6", "0", "h")))
 hero = f"""<div class="hero-copy"><h1>See a doctor today. <span>No appointment needed.</span></h1>
 <p class="lead"><strong>DoctorsExpress</strong> is a walk-in GP practice at {CENTRE} in {CITY} East. Every patient is welcome for GP care, minor injuries, vaccinations, sick notes and more, seven days a week.</p>
 {soon()}<p class="soon" data-status data-open-only hidden></p>
