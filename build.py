@@ -271,7 +271,7 @@ week = "".join(f'<div data-day="{k}"><dt>{d}</dt><dd><span class="bar" style="--
 hero = f"""<div class="hero-copy"><h1>See a doctor today. <span>No appointment needed.</span></h1>
 <p class="lead"><strong>DoctorsExpress</strong> is a walk-in GP practice at {CENTRE} in {CITY} East. Every patient is welcome for GP care, minor injuries, vaccinations, sick notes and more, seven days a week.</p>
 {soon()}<p class="soon" data-status data-open-only hidden></p>
-<div class="btns"><a class="btn" href="{MAPS}">Get directions</a><a href="contact/">Send us a message</a></div></div>
+<div class="btns"><a class="btn light" href="{MAPS}">Get directions</a><a href="contact/">Send us a message</a></div></div>
 <img class="hero-photo" src="assets/family-hug-1386.webp" srcset="assets/family-hug-760.webp 760w, assets/family-hug-1386.webp 1386w" sizes="(max-width: 60rem) 100vw, 56vw" width="1386" height="1450" fetchpriority="high" alt="A mother smiling down at her daughter, who hugs her with her eyes closed">
 <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="w1" x2="0" y2="1"><stop stop-color="#D7F0E7"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="w2" x2="0" y2="1"><stop stop-color="#33A976"/><stop offset=".45" stop-color="#70C097"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><path d="M0 256C440 256 810 14 1440 0V320H0Z" fill="url(#w1)"/><path d="M0 320C610 291 970 92 1440 50V320Z" fill="url(#w2)"/></svg>"""
 tiles = "".join(f'<a class="tile" href="{s[0]}/">{icon(s[1])}<h3>{s[2]}</h3><p>{s[3]}</p></a>' for s in SERVICES)
