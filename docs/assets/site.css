@@ -52,7 +52,7 @@ html:has(.drawer:popover-open) { overflow: hidden; }
 /* Home hero: one emerald fade, from solid behind the logo and headline into the photo */
 .hero.home { background: linear-gradient(115deg, var(--deep), var(--emerald) 45%); }
 .home::after { display: none; }
-.home::before { z-index: -1; inset: 0 0 auto; height: 11rem; animation: none; background: linear-gradient(#07382be6, #07382baa 45%, #07382b00); }
+.home::before { display: none; }
 .hero-copy { width: 46%; min-height: min(45vw, 54rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: clamp(2rem, 4vw, 4.5rem) clamp(12rem, 16vw, 16rem); }
 .hero-copy h1 { font-size: clamp(2.2rem, 3.9vw, 3.35rem); line-height: 1.08; } .hero-copy h1 span { display: block; color: var(--leaf); }
 .hero-copy .soon { margin: 1.5rem 0 0; } .soon[hidden] { display: none; }
@@ -123,9 +123,10 @@ footer h2 { font-size: 1.1rem; letter-spacing: 0; margin-bottom: .6rem; } footer
   .home { --photo: min(104vw, 42rem, max(20rem, 75vh)); }
   .hero-copy { width: auto; min-height: 0; padding-block: calc(3rem + var(--photo) * .88 - var(--head)) 8.5rem; }
   .hero-copy .btns { order: 1; margin-top: 1.5rem; } .hero-copy .soon { order: 2; }
-  .hero-photo { top: 3rem; width: 100%; height: var(--photo); -webkit-mask: linear-gradient(transparent, #000 24%, #000 66%, #0003 86%, transparent 97%); mask: linear-gradient(transparent, #000 24%, #000 66%, #0003 86%, transparent 97%); }
+  .hero-photo { width: 100%; height: calc(var(--photo) + 3rem); -webkit-mask: linear-gradient(#000 66%, #0003 86%, transparent 97%); mask: linear-gradient(#000 66%, #0003 86%, transparent 97%); }
   :root { --head: 6.25rem; }
-  .home::before { height: 9rem; }
+  /* Neutral shadow so the logo and menu icon read over the photo */
+  .home::before { display: block; z-index: -1; inset: 0 0 auto; height: 8rem; animation: none; background: linear-gradient(#000000a6, #0000007a 50%, #0000); }
   header > nav { display: none; } header > .burger { display: block; }
 }
 @media (max-width: 38rem) {
