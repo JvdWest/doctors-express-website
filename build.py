@@ -245,6 +245,7 @@ def page(slug, title, desc, hero, main, faqs=(), crumb=None, index=True):
 <div><h2>Hours</h2>{hours_table()}</div>
 </div><p class="fine">In an emergency call 10177 or 112. <a href="{r}privacy/">Privacy</a></p></div></footer>
 <script src="{r}assets/site.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "1022096a74704cafb6ad338088578802"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 """
@@ -332,7 +333,7 @@ page("privacy", "Privacy Notice", "How DoctorsExpress uses the details you send 
      sub_hero("Privacy", "Privacy notice", "What happens to the details you send us through this website."),
      f"""<section class="wrap page"><div class="prose"><h2>What we collect</h2><p>When you use the contact form we receive your name, email address, phone number and message. We use them only to reply to you.</p>
 <h2>How it reaches us</h2><p>The form is delivered to our email inbox by FormSubmit, a service that may process your message outside South Africa. Please don't include private medical details.</p>
-<h2>Cookies and tracking</h2><p>This website sets no cookies and has no tracking or advertising. It is hosted on GitHub Pages, which may log visitors' IP addresses for security.</p>
+<h2>Cookies and visitor statistics</h2><p>This website sets no cookies and has no advertising. We use Cloudflare Web Analytics to count visits and see which pages are read. It records details such as the page, the site you came from, your country, and your browser and device type. It doesn't use cookies or follow you to other websites. Cloudflare may process this information outside South Africa.</p><p>The website is hosted on GitHub Pages, which may log visitors' IP addresses for security.</p>
 <h2>Your rights</h2><p>Under the Protection of Personal Information Act (POPIA) you can ask to see, correct or delete your details. <a href="tel:{TEL}">Call {PHONE}</a> or use the <a href="../contact/">contact form</a>. You can also complain to the Information Regulator.</p></div>{ASIDE}</section>""",
      crumb="Privacy", index=False)
 
