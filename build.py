@@ -31,17 +31,19 @@ EMERGENCY = ('<p class="note"><strong>Is it an emergency?</strong> For chest pai
 # slug, icon, tile title, tile text, <title>, meta description, h1, lead, body, faqs
 SERVICES = [
     ("gp-consultations", "consultations", "GP consultations",
-     "Feeling sick, a cough that won't go away, a child with a fever or a chronic condition. Start here.",
-     "Walk-in GP in Pretoria East, No Appointment",
-     "See a GP at Willows Crossing, Pretoria East, without an appointment. Open 7 days a week. All medical aids accepted, no co-payments.",
+     "Feeling sick, a cough that won't go away, a child with a fever, a chronic condition or a sick note. Start here.",
+     "Walk-In GP &amp; Sick Notes, Pretoria East",
+     "See a GP or get a sick note at Willows Crossing, Pretoria East, without an appointment. Open 7 days. All medical aids, no co-payments.",
      "See a GP without an appointment",
      "Come in when you feel sick, not when the diary has a gap. Our doctors see adults and children at Willows Crossing, seven days a week.",
      """<h2>What you can see a GP for</h2>
 <ul><li>Colds, flu, sore throats, coughs and sinus trouble</li><li>Earache, skin rashes and eye infections</li><li>Stomach upsets and bladder infections</li><li>Children's fevers and common childhood illnesses</li><li>Back, joint and muscle pain</li><li>High blood pressure, diabetes, asthma and other ongoing conditions</li></ul>
 <p>Not sure if it's something a GP can help with? Come in anyway. If you need a specialist, the doctor will refer you.</p>
+<h2>Sick notes</h2><p>Too sick for work or school? Come in while you're ill. If the doctor examines you and finds you're not fit to go, you'll get a sick note (medical certificate) at your visit.</p>
 <h2>What to bring</h2>
 <ul><li>Your medical aid card, if you have one</li><li>A list of medicines you take, and any recent test results</li></ul>""" + EMERGENCY,
-     [("Can I bring my child without an appointment?", "Yes. Children and adults are welcome, and you don't need an appointment for either."),
+     [("Can I get a sick note without an appointment?", "Yes, walk in and see a doctor. They give a sick note when they find you're not fit for work or school."),
+      ("Can I bring my child without an appointment?", "Yes. Children and adults are welcome, and you don't need an appointment for either."),
       ("Can I come in on a Sunday?", "Yes. We're open on Sundays and public holidays from 9:00 to 13:00.")]),
     ("minor-procedures", "minor-injuries", "Stitches and minor procedures",
      "Wound stitching, mole and toenail removal, foreign objects, drips and other minor surgery.",
@@ -88,18 +90,21 @@ SERVICES = [
 <h3>Getting ready</h3><p>Some blood tests need you to fast, so call us first if you're unsure. Keep taking your usual medicine unless a doctor tells you otherwise.</p>""",
      [("Will anyone find out I had an HIV test?", "Your result is confidential and is given only to you. If your medical aid pays for the test, it receives a claim, so ask us to explain before you test."),
       ("How long do lab results take?", "It depends on the test. The doctor will tell you when to expect yours.")]),
-    ("travel-medicine", "vaccinations", "Travel medicine",
-     "Malaria prevention and health advice before your trip.",
-     "Travel Doctor in Pretoria East, Walk-In",
-     "Walk-in travel medicine at Willows Crossing, Pretoria East: malaria prevention, vaccine advice and health checks before your trip. Open 7 days.",
-     "Travel medicine, before you fly",
-     "Tell us where you're going and when. We'll help you work out what you need to stay well.",
-     """<h2>What we help with</h2>
+    ("travel-medicine", "vaccinations", "Vaccinations and travel medicine",
+     "Vaccinations for adults and children, malaria prevention and advice before your trip.",
+     "Vaccinations &amp; Travel Doctor, Pretoria East",
+     "Walk-in vaccinations and travel medicine at Willows Crossing, Pretoria East. Malaria prevention and advice before your trip. Open 7 days.",
+     "Vaccinations and travel medicine",
+     "Stay well at home and away. Walk in for a vaccination, or for advice before you travel.",
+     """<h2>Vaccinations</h2><p>Walk in for a vaccination, for yourself or your child. The doctor checks which ones you need and whether they're right for you. Bring your vaccination record, or your child's Road to Health book.</p>
+<p>Want a specific vaccine? <a href="tel:{TEL}">Call us first</a> so we can check that it's in stock.</p>
+<h2>Before you travel</h2>
 <ul><li>Malaria risk, and tablets to prevent it</li><li>Advice on which vaccines your destination calls for</li><li>Travelling with a chronic condition, while pregnant or with children</li><li>Letters for medicine you carry with you</li></ul>
-<h2>When to come</h2><p>Four to six weeks before you leave is best, because some vaccines need time to work. Leaving sooner? Come anyway, as there's often still something useful to do.</p>
+<h2>When to come before a trip</h2><p>Four to six weeks before you leave is best, because some vaccines need time to work. Leaving sooner? Come anyway, as there's often still something useful to do.</p>
 <h2>Yellow fever</h2><p>Some countries won't let you in without a yellow fever certificate, which only becomes valid 10 days after the vaccine. Only licensed centres may give it, so <a href="tel:{TEL}">call us first</a> to check where you can get it.</p>
-<h2>What to bring</h2><ul><li>Your itinerary, with any stopovers</li><li>Your vaccination record</li><li>A list of the medicines you take</li></ul>""".replace("{TEL}", TEL),
-     [("Do I need malaria tablets for the Kruger Park?", "It depends on the season, your health and where you'll stay. The doctor will advise you.")]),
+<h2>What to bring for travel advice</h2><ul><li>Your itinerary, with any stopovers</li><li>Your vaccination record</li><li>A list of the medicines you take</li></ul>""".replace("{TEL}", TEL),
+     [("Do I need an appointment for a vaccination?", "No. Walk in any day of the week during opening hours."),
+      ("Do I need malaria tablets for the Kruger Park?", "It depends on the season, your health and where you'll stay. The doctor will advise you.")]),
     ("pdp-insurance-medicals", "sick-notes", "PDP and insurance medicals",
      "Medical examinations and forms for your driving permit or your insurer.",
      "PDP Medical &amp; Insurance Medicals, Pretoria East",
@@ -263,7 +268,7 @@ closes = {100: "17:30", 70.6: "15:00", 47: "13:00"}
 week = "".join(f'<div data-day="{k}"><dt>{d}</dt><dd><span class="bar" style="--w:{w}%;--i:{i}">9:00 to {closes[w]}</span></dd></div>'
                for i, (d, k, w) in enumerate(days))
 hero = f"""<div class="hero-copy"><h1>See a doctor today. <span>No appointment needed.</span></h1>
-<p class="lead"><strong>DoctorsExpress</strong> is a walk-in GP practice at {CENTRE} in {CITY} East, open seven days a week. Every patient is welcome.</p>
+<p class="lead"><strong>DoctorsExpress</strong> is a walk-in GP practice at {CENTRE} in {CITY} East. Every patient is welcome for GP care, minor injuries, vaccinations, sick notes and more, seven days a week.</p>
 {soon()}<p class="soon" data-status data-open-only hidden></p>
 <div class="btns"><a class="btn" href="{MAPS}">Get directions</a><a href="contact/">Send us a message</a></div></div>
 <img class="hero-photo" src="assets/family-hug-1386.webp" srcset="assets/family-hug-760.webp 760w, assets/family-hug-1386.webp 1386w" sizes="(max-width: 60rem) 100vw, 56vw" width="1386" height="1450" fetchpriority="high" alt="A mother smiling down at her daughter, who hugs her with her eyes closed">

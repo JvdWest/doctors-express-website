@@ -37,7 +37,7 @@ header summary { cursor: pointer; font-weight: 600; list-style: none; padding: .
 header details nav { position: absolute; right: 0; top: 100%; z-index: 5; background: #fff; color: var(--emerald); border-radius: 1rem; padding: .75rem 1.5rem; width: 16rem; box-shadow: 0 1.5rem 3rem #07382b55; }
 header details nav a { display: block; padding: .6rem 0; }
 .lead { font-size: 1.2rem; margin-top: 1.5rem; max-width: 46ch; }
-.soon { display: inline-flex; flex-wrap: wrap; gap: .1rem .8rem; background: var(--pale); color: var(--emerald); font-weight: 700; padding: .55rem 1.1rem; border-radius: 1.25rem; margin-bottom: 1.75rem; line-height: 1.4; }
+.soon { display: inline-flex; flex-wrap: wrap; gap: .1rem .8rem; background: var(--mint); color: #04261d; font-weight: 700; padding: .55rem 1.1rem; border-radius: 1.25rem; margin-bottom: 1.75rem; line-height: 1.4; }
 .soon span { font-weight: 500; }
 .sub { padding-block: clamp(2rem, 4vw, 4rem) 15rem; }
 .sub h1 { font-size: clamp(2.3rem, 5vw, 4.25rem); max-width: 18ch; }
@@ -48,7 +48,7 @@ header details nav a { display: block; padding: .6rem 0; }
 .home::before, .home::after { display: none; }
 .hero-copy { width: 46%; min-height: min(45vw, 54rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: clamp(2rem, 4vw, 4.5rem) clamp(12rem, 16vw, 16rem); }
 .hero-copy h1 { font-size: clamp(2.2rem, 3.9vw, 3.35rem); line-height: 1.08; } .hero-copy h1 span { display: block; color: var(--mint); }
-.hero-copy .soon { margin: 1.5rem 0 0; background: var(--emerald); color: #fff; } .soon[hidden] { display: none; }
+.hero-copy .soon { margin: 1.5rem 0 0; } .soon[hidden] { display: none; }
 .hero-photo { position: absolute; z-index: -2; top: var(--head); right: 0; width: 56%; height: calc(100% - var(--head)); object-fit: cover; object-position: 50% 40%; -webkit-mask: linear-gradient(90deg, transparent, #000 38%); mask: linear-gradient(90deg, transparent, #000 38%); animation: warm 1.4s ease-out; }
 @keyframes warm { from { opacity: 0; transform: scale(1.04); } }
 .wave { position: absolute; z-index: -1; left: 0; bottom: -1px; width: 100%; height: clamp(8rem, 16vw, 15rem); }
