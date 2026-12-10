@@ -262,8 +262,8 @@ days = [("Monday to Friday", "1 2 3 4 5", 100), ("Saturday", "6", 70.6), ("Sunda
 closes = {100: "17:30", 70.6: "15:00", 47: "13:00"}
 week = "".join(f'<div data-day="{k}"><dt>{d}</dt><dd><span class="bar" style="--w:{w}%;--i:{i}">9:00 to {closes[w]}</span></dd></div>'
                for i, (d, k, w) in enumerate(days))
-hero = f"""<div class="hero-copy"><h1>No appointment needed. <span>Walk in and see a doctor, any day of the week.</span></h1>
-<p class="lead"><strong>DoctorsExpress</strong> is a walk-in GP practice at {CENTRE} in {CITY} East. Every patient is welcome.</p>
+hero = f"""<div class="hero-copy"><h1>See a doctor today. <span>No appointment needed.</span></h1>
+<p class="lead"><strong>DoctorsExpress</strong> is a walk-in GP practice at {CENTRE} in {CITY} East, open seven days a week. Every patient is welcome.</p>
 {soon()}<p class="soon" data-status data-open-only hidden></p>
 <div class="btns"><a class="btn" href="{MAPS}">Get directions</a><a href="contact/">Send us a message</a></div></div>
 <img class="hero-photo" src="assets/family-hug-1386.webp" srcset="assets/family-hug-760.webp 760w, assets/family-hug-1386.webp 1386w" sizes="(max-width: 60rem) 100vw, 56vw" width="1386" height="1450" fetchpriority="high" alt="A mother smiling down at her daughter, who hugs her with her eyes closed">
