@@ -39,6 +39,10 @@ else {
   document.querySelectorAll('[data-days]').forEach(e => { e.textContent = s.daysToGo === 1 ? '1 day to go' : `${s.daysToGo} days to go`; });
   if (s.row) document.querySelector(`[data-day~="${s.row}"]`)?.classList.add('today');
 
+  // Close the phone menu when a link in it jumps within this page.
+  const menu = document.querySelector('#menu');
+  menu?.addEventListener('click', e => { if (e.target.closest('a')) menu.hidePopover?.(); });
+
   const form = document.querySelector('#contact-form');
   form?.addEventListener('submit', async e => {
     e.preventDefault();

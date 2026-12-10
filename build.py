@@ -232,7 +232,9 @@ def page(slug, title, desc, hero, main, faqs=(), crumb=None, index=True):
 <div class="hero{" home" if home else ""}"><div class="wrap">
 <header><a class="logo" href="{hr}"><img src="{r}assets/logo-reversed.svg" width="1180" height="235" alt="DoctorsExpress walk-in practice, home"></a>
 <nav aria-label="Main">{nav_html}</nav><a class="btn light" href="tel:{TEL}">{PHONE}</a>
-<details><summary>Menu</summary><nav aria-label="Mobile">{nav_html}<a href="tel:{TEL}">Call {PHONE}</a></nav></details></header>
+<button class="burger" popovertarget="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<div class="drawer" id="menu" popover><div class="drawer-top"><img src="{r}assets/logo-primary.svg" width="1180" height="235" alt="DoctorsExpress walk-in practice" loading="lazy"><button class="burger" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<nav aria-label="Mobile">{nav_html}</nav><div class="btns"><a class="btn" href="tel:{TEL}">Call {PHONE}</a><a href="{MAPS}">Get directions</a></div></div></header>
 {hero}
 </div></div>
 <main id="main">
@@ -267,7 +269,7 @@ ASIDE = f"""<aside class="aside"><h2 style="font-size:1.5rem">Just walk in</h2><
 # data-day holds JS weekday numbers (h = public holiday) so site.js can highlight today
 week = "".join(f'<div data-day="{k}"><dt>{d}</dt><dd>{h}</dd></div>' for (d, h), k in zip(HOURS, ("1 2 3 4 5", "6", "0", "h")))
 hero = f"""<div class="hero-copy"><h1>See a doctor today. <span>No appointment needed.</span></h1>
-<p class="lead"><strong>DoctorsExpress</strong> is a walk-in GP practice at {CENTRE} in {CITY} East. Every patient is welcome for GP care, minor injuries, vaccinations, sick notes and more, seven days a week.</p>
+<p class="lead"><strong>DoctorsExpress</strong> is a walk-in GP practice at Willows Crossing<span class="wide"> Shopping Centre</span> in {CITY} East.<span class="wide"> Every patient is welcome for GP care, minor injuries, vaccinations, sick notes and more, seven days a week.</span></p>
 {soon()}<p class="soon" data-status data-open-only hidden></p>
 <div class="btns"><a class="btn light" href="{MAPS}">Get directions</a><a href="contact/">Send us a message</a></div></div>
 <img class="hero-photo" src="assets/family-hug-1386.webp" srcset="assets/family-hug-760.webp 760w, assets/family-hug-1386.webp 1386w" sizes="(max-width: 60rem) 100vw, 56vw" width="1386" height="1450" fetchpriority="high" alt="A mother smiling down at her daughter, who hugs her with her eyes closed">
