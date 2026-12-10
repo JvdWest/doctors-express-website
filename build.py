@@ -230,8 +230,8 @@ def page(slug, title, desc, hero, main, faqs=(), crumb=None, index=True):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="hero{" home" if home else ""}"><div class="wrap">
-<header><a class="logo" href="{hr}"><img src="{r}assets/logo-{"primary" if home else "reversed"}.svg" width="1180" height="235" alt="DoctorsExpress walk-in practice, home"></a>
-<nav aria-label="Main">{nav_html}</nav><a class="btn{"" if home else " light"}" href="tel:{TEL}">{PHONE}</a>
+<header><a class="logo" href="{hr}"><img src="{r}assets/logo-reversed.svg" width="1180" height="235" alt="DoctorsExpress walk-in practice, home"></a>
+<nav aria-label="Main">{nav_html}</nav><a class="btn light" href="tel:{TEL}">{PHONE}</a>
 <details><summary>Menu</summary><nav aria-label="Mobile">{nav_html}<a href="tel:{TEL}">Call {PHONE}</a></nav></details></header>
 {hero}
 </div></div>

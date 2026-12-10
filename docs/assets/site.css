@@ -44,7 +44,8 @@ header details nav a { display: block; padding: .6rem 0; }
 .crumb { margin-bottom: 1.25rem; }
 
 /* Home hero: warm and light, the photo fading into the page */
-.hero.home { color: var(--emerald); background: linear-gradient(#fff var(--head), var(--neutral) 0); }
+.hero.home { color: var(--emerald); background: linear-gradient(var(--emerald) var(--head), var(--neutral) 0); }
+.home header { color: #fff; }
 .home::before, .home::after { display: none; }
 .hero-copy { width: 46%; min-height: min(45vw, 54rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: clamp(2rem, 4vw, 4.5rem) clamp(12rem, 16vw, 16rem); }
 .hero-copy h1 { font-size: clamp(2.2rem, 3.9vw, 3.35rem); line-height: 1.08; } .hero-copy h1 span { display: block; color: var(--mint); }
