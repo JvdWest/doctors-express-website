@@ -37,7 +37,7 @@ header summary { cursor: pointer; font-weight: 600; list-style: none; padding: .
 header details nav { position: absolute; right: 0; top: 100%; z-index: 5; background: #fff; color: var(--emerald); border-radius: 1rem; padding: .75rem 1.5rem; width: 16rem; box-shadow: 0 1.5rem 3rem #07382b55; }
 header details nav a { display: block; padding: .6rem 0; }
 .lead { font-size: 1.2rem; margin-top: 1.5rem; max-width: 46ch; }
-.soon { display: inline-flex; flex-wrap: wrap; gap: .1rem .8rem; background: var(--mint); color: #04261d; font-weight: 700; padding: .55rem 1.1rem; border-radius: 1.25rem; margin-bottom: 1.75rem; line-height: 1.4; }
+.soon { display: inline-flex; flex-wrap: wrap; gap: .1rem .8rem; background: #1F7F56; color: #fff; font-weight: 700; padding: .55rem 1.1rem; border-radius: 1.25rem; margin-bottom: 1.75rem; line-height: 1.4; }
 .soon span { font-weight: 500; }
 .sub { padding-block: clamp(2rem, 4vw, 4rem) 15rem; }
 .sub h1 { font-size: clamp(2.3rem, 5vw, 4.25rem); max-width: 18ch; }
